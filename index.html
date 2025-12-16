@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anatomia che follia! - Studio Anatomia Comparata</title>
+    <meta name="description"
+        content="App educativa moderna per lo studio dell'anatomia comparata con flashcard, quiz e giochi interattivi">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">
+                <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="dnaGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4A90E2;stop-opacity:1" />
+                            <stop offset="50%" style="stop-color:#9B59B6;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#E74C3C;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                    <!-- DNA Double Helix Stylized -->
+                    <path d="M 60 30 Q 80 50, 60 70 Q 40 90, 60 110 Q 80 130, 60 150 Q 40 170, 60 190"
+                        stroke="url(#dnaGradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+                    <path d="M 140 30 Q 120 50, 140 70 Q 160 90, 140 110 Q 120 130, 140 150 Q 160 170, 140 190"
+                        stroke="url(#dnaGradient)" stroke-width="6" fill="none" stroke-linecap="round" />
+                    <line x1="60" y1="40" x2="140" y2="40" stroke="url(#dnaGradient)" stroke-width="3" />
+                    <line x1="60" y1="70" x2="140" y2="70" stroke="url(#dnaGradient)" stroke-width="3" />
+                    <line x1="60" y1="100" x2="140" y2="100" stroke="url(#dnaGradient)" stroke-width="3" />
+                    <line x1="60" y1="130" x2="140" y2="130" stroke="url(#dnaGradient)" stroke-width="3" />
+                    <line x1="60" y1="160" x2="140" y2="160" stroke="url(#dnaGradient)" stroke-width="3" />
+                    <circle cx="60" cy="40" r="5" fill="#4A90E2" />
+                    <circle cx="140" cy="40" r="5" fill="#E74C3C" />
+                    <circle cx="60" cy="100" r="5" fill="#9B59B6" />
+                    <circle cx="140" cy="100" r="5" fill="#4CAF50" />
+                    <circle cx="60" cy="160" r="5" fill="#E74C3C" />
+                    <circle cx="140" cy="160" r="5" fill="#4A90E2" />
+                </svg>
+            </div>
+            <h1 class="hero-title">Anatomia che follia!</h1>
+            <p class="hero-subtitle">Un cuore per amare, una mente per pensare, un'anatomia per esplorare... tutto per
+                te ❤️</p>
+
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">🔄</div>
+                    <div class="stat-number" id="flashcardsStudied">0</div>
+                    <div class="stat-label">Flashcard Studiate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✓</div>
+                    <div class="stat-number" id="quizScore">0%</div>
+                    <div class="stat-label">Punteggio Quiz</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧩</div>
+                    <div class="stat-number" id="matchingScore">0</div>
+                    <div class="stat-label">Abbinamenti</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-navigation">
+        <button class="tab-btn active" data-tab="flashcards">
+            <span class="tab-icon">🔄</span>
+            <span class="tab-label">Flashcard</span>
+        </button>
+        <button class="tab-btn" data-tab="matching">
+            <span class="tab-icon">🧩</span>
+            <span class="tab-label">Abbina Concetti</span>
+        </button>
+        <button class="tab-btn" data-tab="quiz">
+            <span class="tab-icon">✓</span>
+            <span class="tab-label">Quiz</span>
+        </button>
+        <button class="tab-btn" data-tab="study">
+            <span class="tab-icon">📖</span>
+            <span class="tab-label">Studio</span>
+        </button>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+        <!-- Module 1: Flashcards -->
+        <section id="flashcards" class="module active">
+            <div class="module-header">
+                <h2>Flashcard Interattive</h2>
+                <div class="flashcard-filters">
+                    <button class="filter-btn active" data-category="all">Tutti gli Argomenti</button>
+                    <button class="filter-btn" data-category="scheletrico">Sistema Scheletrico</button>
+                    <button class="filter-btn" data-category="evoluzione">Evoluzione</button>
+                    <button class="filter-btn" data-category="comparativa">Comparativa</button>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" id="flashcard">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">
+                            <div class="flashcard-content">
+                                <p class="flashcard-term" id="flashcardTerm">Caricamento...</p>
+                                <p class="flashcard-hint">Click per girare la carta</p>
+                            </div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="flashcard-content">
+                                <p class="flashcard-definition" id="flashcardDefinition">...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-controls">
+                <button class="control-btn" id="prevCard">← Precedente</button>
+                <div class="card-counter" id="cardCounter">1 / 73</div>
+                <button class="control-btn" id="nextCard">Successiva →</button>
+            </div>
+            <p class="keyboard-hint">💡 Usa le frecce ← → della tastiera per navigare</p>
+        </section>
+
+        <!-- Module 2: Matching Game -->
+        <section id="matching" class="module">
+            <!-- Blocks Selection View -->
+            <div id="blocksView" class="blocks-view">
+                <div class="module-header">
+                    <h2>Abbina Concetti - Scegli un Blocco</h2>
+                    <p class="module-description">Seleziona un blocco tematico e abbina le strutture alle loro funzioni!
+                    </p>
+                </div>
+                <div class="blocks-grid" id="blocksGrid">
+                    <!-- Blocks will be generated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Matching Game View -->
+            <div id="gameView" class="game-view" style="display: none;">
+                <div class="module-header">
+                    <h2 id="gameTitle">Abbina Concetti</h2>
+                    <div class="game-controls">
+                        <button class="control-btn secondary" id="backToBlocks">← Torna ai Blocchi</button>
+                        <button class="control-btn secondary" id="resetGame">🔄 Reset Gioco</button>
+                    </div>
+                </div>
+
+                <div class="matching-score">
+                    <span>Coppie Abbinate: <strong id="matchingCurrentScore">0 / 10</strong></span>
+                </div>
+
+                <div class="matching-grid">
+                    <div class="matching-column">
+                        <h3>Strutture</h3>
+                        <div id="structuresColumn" class="matching-items">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+                    <div class="matching-column">
+                        <h3>Funzioni</h3>
+                        <div id="functionsColumn" class="matching-items">
+                            <!-- Generated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 3: Quiz -->
+        <section id="quiz" class="module">
+            <!-- Quiz Questions View -->
+            <div id="quizView" class="quiz-view">
+                <div class="module-header">
+                    <h2>Quiz Tassonomia</h2>
+                    <div class="quiz-progress">
+                        <span>Domanda <strong id="currentQuestion">1</strong> di <strong>120</strong></span>
+                    </div>
+                </div>
+
+                <div class="quiz-container">
+                    <div class="question-card">
+                        <p class="question-text" id="questionText">Caricamento domanda...</p>
+                        <div class="options-container" id="optionsContainer">
+                            <!-- Options generated by JS -->
+                        </div>
+                        <div class="explanation" id="explanation" style="display: none;">
+                            <h4>📚 Spiegazione:</h4>
+                            <p id="explanationText"></p>
+                        </div>
+                        <button class="control-btn" id="nextQuestion" style="display: none;">Prossima Domanda →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results View -->
+            <div id="resultsView" class="results-view" style="display: none;">
+                <div class="results-card">
+                    <div class="results-icon">🎉</div>
+                    <h2>Quiz Completato!</h2>
+                    <div class="results-score">
+                        <div class="score-percentage" id="scorePercentage">0%</div>
+                        <p class="score-label">Punteggio Finale</p>
+                    </div>
+                    <div class="results-details">
+                        <div class="result-detail correct">
+                            <span class="result-icon">✓</span>
+                            <span class="result-number" id="correctAnswers">0</span>
+                            <span class="result-label">Corrette</span>
+                        </div>
+                        <div class="result-detail incorrect">
+                            <span class="result-icon">✗</span>
+                            <span class="result-number" id="incorrectAnswers">0</span>
+                            <span class="result-label">Sbagliate</span>
+                        </div>
+                    </div>
+                    <button class="control-btn primary" id="restartQuiz">🔄 Ricomincia Quiz</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Module 4: Study Mode -->
+        <section id="study" class="module">
+            <div class="module-header">
+                <h2>Modalità Studio</h2>
+                <div class="search-container">
+                    <input type="text" id="studySearch" class="search-input"
+                        placeholder="🔍 Cerca argomenti (es. arco faringeo, cuore, polmoni...)">
+                </div>
+            </div>
+
+            <div class="study-content" id="studyContent">
+                <!-- Accordion chapters will be generated by study-mode.js -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Anatomia che follia! - App educativa per lo studio dell'anatomia comparata</p>
+        <p>Creato con ❤️ per studenti di anatomia</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="study-content.js"></script>
+    <script src="study-mode.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
